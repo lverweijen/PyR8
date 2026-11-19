@@ -1,7 +1,7 @@
 import polars as pl
 from tstr import t
 
-from polyester import RInterpreter, PyInterpreter
+from pyr8 import RInterpreter, PyInterpreter
 
 R = RInterpreter()
 PY = PyInterpreter()

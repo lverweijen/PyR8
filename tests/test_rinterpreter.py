@@ -1,9 +1,9 @@
 import pytest
 from tstr import t
 
-from polyester import RInterpreter
-from polyester.channels import ChannelError
-from polyester.interpreter import InterpreterError
+from pyr8 import RInterpreter
+from pyr8.channels import ChannelError
+from pyr8.interpreter import InterpreterError
 
 R = RInterpreter()
 

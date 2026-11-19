@@ -1,6 +1,6 @@
 import pandas as pd
 
-from polyester import RInterpreter
+from pyr8 import RInterpreter
 
 R = RInterpreter()
 

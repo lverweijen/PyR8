@@ -1,6 +1,6 @@
 [project]
-name = "polyester"
-version = "0.2.7"
+name = "pyr8"
+version = "0.3.0"
 description = "Run R interpreter from python"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,7 +38,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lverweijen/polyester"
-Repository = "https://github.com/lverweijen/polyester"
-Issues = "https://github.com/lverweijen/polyester/issues"
-Changelog = "https://github.com/lverweijen/polyester/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/lverweijen/pyr8"
+Repository = "https://github.com/lverweijen/pyr8"
+Issues = "https://github.com/lverweijen/pyr8/issues"
+Changelog = "https://github.com/lverweijen/pyr8/blob/main/CHANGELOG.md"

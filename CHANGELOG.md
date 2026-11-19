@@ -1,3 +1,7 @@
+# v0.3.0
+
+- Rename project to pyr8
+
 # v0.2.7
 
 - Fix bug if calling an R function without arguments. Like `c()`
