@@ -48,12 +48,12 @@ _varvalue = 42
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
-        (R.expression("result ~ predictor1 + predictor2"), "result ~ predictor1 + predictor2"),
-        (R.expression(t("var = value")), "var = value"),
-        (R.expression(t("{_varname} = {_varvalue}")), "\"value\" = 42L"),
-        (R.expression(t("{_varname!s} = {_varvalue!s}")), "value = 42"),
-        (R.expression(t("{_varname!r} = {_varvalue!r}")), "'value' = 42"),
-        (R.expression(t("{_varname!a} = {_varvalue!a}")), "'value' = 42"),
+        (R.expr("result ~ predictor1 + predictor2"), "result ~ predictor1 + predictor2"),
+        (R.expr(t("var = value")), "var = value"),
+        (R.expr(t("{_varname} = {_varvalue}")), "\"value\" = 42L"),
+        (R.expr(t("{_varname!s} = {_varvalue!s}")), "value = 42"),
+        (R.expr(t("{_varname!r} = {_varvalue!r}")), "'value' = 42"),
+        (R.expr(t("{_varname!a} = {_varvalue!a}")), "'value' = 42"),
     ],
 )
 def test_expression_template(value, expected):

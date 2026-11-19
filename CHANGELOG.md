@@ -1,6 +1,7 @@
 # v0.2.7
 
 - Fix bug if calling an R function without arguments. Like `c()`
+- Add `R.expr(x)` which is a shorter alias for `R.expression`.
 
 # v0.2.6
 

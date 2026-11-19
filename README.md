@@ -115,7 +115,7 @@ Example:
 
 ```python
 nice_temperature = 21
-subset_df = base.subset(df, R.expression(t"temperature >= {nice_temperature}"))
+subset_df = base.subset(df, R.expr(t"temperature >= {nice_temperature}"))
 ```
 
 ---
