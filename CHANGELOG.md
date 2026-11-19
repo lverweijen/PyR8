@@ -1,6 +1,8 @@
 # v0.3.0
 
 - Rename project to pyr8
+- Remove python subinterpreter
+- Remove `get_interpreter` function
 
 # v0.2.7
 
