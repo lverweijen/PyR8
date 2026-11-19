@@ -1,3 +1,7 @@
+# v0.2.7
+
+- Fix bug if calling an R function without arguments. Like `c()`
+
 # v0.2.6
 
 - Add `R.expression(x)` as a more intuitive way to create remote expressions.

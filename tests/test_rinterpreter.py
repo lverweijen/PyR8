@@ -58,3 +58,8 @@ _varvalue = 42
 )
 def test_expression_template(value, expected):
     assert value.to_code() == expected
+
+
+def test_no_arguments():
+    empty_list = R.env.c()
+    assert empty_list.fetch() == {}
