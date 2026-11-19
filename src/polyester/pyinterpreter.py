@@ -1,8 +1,8 @@
 import sys
 from pathlib import Path
 
-from polyester.interpreter import RemoteObject, Interpreter, RemoteName
-from polyester.channels import JsonChannel
+from .interpreter import RemoteObject, Interpreter, RemoteName
+from .channels import JsonChannel
 
 class RemotePyObject(RemoteObject):
     def to_code(self):

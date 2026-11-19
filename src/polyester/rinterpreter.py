@@ -3,10 +3,10 @@ from __future__ import annotations
 from pathlib import Path
 from typing import overload
 
-from polyester.channels import JsonChannel
-from polyester.convert_r import to_r, RCode, convert_r
-from polyester._rhelpers import find_rscript
-from polyester.interpreter import RemoteObject, Interpreter, RemoteName, Remote
+from .channels import JsonChannel
+from .convert_r import to_r, RCode, convert_r
+from ._rhelpers import find_rscript
+from .interpreter import RemoteObject, Interpreter, RemoteName, Remote
 
 
 class RemoteR(Remote):

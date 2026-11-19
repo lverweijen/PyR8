@@ -1,5 +1,5 @@
-from polyester.pyinterpreter import PyInterpreter
-from polyester.rinterpreter import RInterpreter
+from .pyinterpreter import PyInterpreter
+from .rinterpreter import RInterpreter
 
 
 def get_interpreter(lang="R", path=None):
