@@ -1,6 +1,6 @@
-# Pyr8
+# PyR8
 
-**Pyr8** makes it possible to use R from Python by running R in a background process and communicating through a lightweight message protocol.
+**PyR8** makes it possible to use R from Python by running R in a background process and communicating through a lightweight message protocol.
 
 The goal is simplicity and reliability — especially on Windows — while keeping the design extensible to other languages in the future.
 
@@ -33,7 +33,7 @@ R.print(R.eval("head(iris)"))
 
 ## Core Concepts
 
-Pyr8 revolves around a single concept: **an interpreter**.
+PyR8 revolves around a single concept: **an interpreter**.
 
 An interpreter manages:
 
@@ -138,7 +138,7 @@ If no `df_backend` is provided, [polars](https://pola.rs/) will be used.
 
 ⚠ **Do not print to stdout from R.**
 
-Pyr8 uses `stdout` for protocol communication.
+PyR8 uses `stdout` for protocol communication.
 Printing to `stdout()` inside R will corrupt the communication channel.
 
 If you need logging inside R, use:
@@ -160,10 +160,10 @@ rpy2 is a mature and powerful solution.
 However:
 
 * rpy2 is currently difficult to use on Windows in many environments.
-* Pyr8 runs R as a subprocess and avoids tight binary coupling.
+* PyR8 runs R as a subprocess and avoids tight binary coupling.
 * The architecture is language-agnostic and may support additional languages (e.g., Julia) in the future.
 
-If rpy2 becomes reliably usable in all target environments, Pyr8 may optionally integrate with it.
+If rpy2 becomes reliably usable in all target environments, PyR8 may optionally integrate with it.
 
 ---
 
