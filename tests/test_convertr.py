@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from tstr import Interpolation, t
 
-from polyester.convert_r import to_r, convert_r, RCode
+from pyr8.convert_r import to_r, convert_r, RCode
 
 
 @pytest.mark.parametrize(

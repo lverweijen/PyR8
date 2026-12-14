@@ -1,3 +1,14 @@
+# v0.3.0
+
+- Rename project to pyr8
+- Remove python subinterpreter
+- Remove `get_interpreter` function
+
+# v0.2.7
+
+- Fix bug if calling an R function without arguments. Like `c()`
+- Add `R.expr(x)` which is a shorter alias for `R.expression`.
+
 # v0.2.6
 
 - Add `R.expression(x)` as a more intuitive way to create remote expressions.

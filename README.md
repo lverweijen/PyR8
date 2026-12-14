@@ -1,6 +1,6 @@
-# Polyester
+# Pyr8
 
-**Polyester** makes it possible to use R from Python by running R in a background process and communicating through a lightweight message protocol.
+**Pyr8** makes it possible to use R from Python by running R in a background process and communicating through a lightweight message protocol.
 
 The goal is simplicity and reliability — especially on Windows — while keeping the design extensible to other languages in the future.
 
@@ -9,7 +9,7 @@ The goal is simplicity and reliability — especially on Windows — while keepi
 ## Quick Example
 
 ```python
-from polyester import RInterpreter
+from pyr8 import RInterpreter
 
 # Start an R interpreter
 R = RInterpreter()
@@ -33,7 +33,7 @@ R.print(R.eval("head(iris)"))
 
 ## Core Concepts
 
-Polyester revolves around a single concept: **an interpreter**.
+Pyr8 revolves around a single concept: **an interpreter**.
 
 An interpreter manages:
 
@@ -115,7 +115,7 @@ Example:
 
 ```python
 nice_temperature = 21
-subset_df = base.subset(df, R.expression(t"temperature >= {nice_temperature}"))
+subset_df = base.subset(df, R.expr(t"temperature >= {nice_temperature}"))
 ```
 
 ---
@@ -138,7 +138,7 @@ If no `df_backend` is provided, [polars](https://pola.rs/) will be used.
 
 ⚠ **Do not print to stdout from R.**
 
-Polyester uses `stdout` for protocol communication.
+Pyr8 uses `stdout` for protocol communication.
 Printing to `stdout()` inside R will corrupt the communication channel.
 
 If you need logging inside R, use:
@@ -160,10 +160,10 @@ rpy2 is a mature and powerful solution.
 However:
 
 * rpy2 is currently difficult to use on Windows in many environments.
-* Polyester runs R as a subprocess and avoids tight binary coupling.
+* Pyr8 runs R as a subprocess and avoids tight binary coupling.
 * The architecture is language-agnostic and may support additional languages (e.g., Julia) in the future.
 
-If rpy2 becomes reliably usable in all target environments, Polyester may optionally integrate with it.
+If rpy2 becomes reliably usable in all target environments, Pyr8 may optionally integrate with it.
 
 ---
 

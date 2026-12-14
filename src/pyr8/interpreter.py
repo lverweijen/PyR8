@@ -150,13 +150,23 @@ class Interpreter(metaclass=abc.ABCMeta):
         code = self._convert_code(code)
         self.cmd("exec", code=code)
 
-    def expression(self, code: str | RemoteExpression | TemplateLike) -> RemoteExpression:
+    def expr(self, code: str | RemoteExpression | TemplateLike) -> RemoteExpression:
+        """Create an expression
+
+        This expression can be evaluated using self.eval(expression).
+        :param code: string or t-string containing R
+        :return: A remote expression object
+        """
         if isinstance(code, RemoteExpression):
             code = code.to_code()
         else:
             code = self._convert_code(code)
 
         return type(self).remote_expression(code)
+
+    def expression(self, code: str | RemoteExpression | TemplateLike) -> RemoteExpression:
+        """Alias for self.expr(code)."""
+        return self.expr(code)
 
 
 class Remote(metaclass=abc.ABCMeta):
