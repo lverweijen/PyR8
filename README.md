@@ -1,4 +1,4 @@
-# pyr8
+# 🏴‍☠️pyr8
 
 **pyr8** makes it possible to use R from Python by running R in a background process and communicating through a lightweight message protocol.
 
