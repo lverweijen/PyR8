@@ -1,3 +1,7 @@
+# v0.3.1
+
+- Add methods `to_scalar`, `to_pandas`, `to_polars`
+
 # v0.3.0
 
 - Rename project to pyr8

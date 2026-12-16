@@ -181,12 +181,36 @@ class Remote(metaclass=abc.ABCMeta):
     def to_code(self):
         pass
 
-    def get(self, df_backend=None):
+    def fetch(self, df_backend=None):
         """Same as interpreter.get(self)."""
         return self._interpreter.get(self, df_backend=df_backend)
     
-    # This is alias for compatibility with rpy2
-    fetch = get
+    def to_scalar(self):
+        """Fetch the scalar value."""
+        x = self.fetch()
+
+        if isinstance(x, str) or not hasattr(x, "__len__"):
+            return x
+        if len(x) == 1:
+            return x[0]
+        else:
+            raise ValueError(f"Expected exactly one scalar, got {len(x)}")
+
+    def to_polars(self):
+        """Fetch the polars DataFrame."""
+        import polars as pl
+        df = self.fetch(df_backend="polars")
+        if not isinstance(df, pl.DataFrame):
+            raise ValueError("Polars DataFrame expected")
+        return df
+
+    def to_pandas(self):
+        """Fetch the pandas DataFrame."""
+        import pandas as pd
+        df = self.fetch(df_backend="pandas")
+        if not isinstance(df, pd.DataFrame):
+            raise ValueError("Pandas DataFrame expected")
+        return df
 
     def __call__(self, *args, **kwargs):
         """If remote points to a function, call the function with given arguments."""

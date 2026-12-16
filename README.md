@@ -14,19 +14,20 @@ from pyr8 import RInterpreter
 # Start an R interpreter
 R = RInterpreter()
 
-# Simple calculations (both return a RemoteRObject)
-x = R.eval("sin(100)")
-y = R.env.cos(100)
+# Simple calculations in R (both return a RemoteObject)
+x_r = R.eval("sin(100)")
+y_r = R.env.cos(x_r)
 
-# Get results in python
-print(x.fetch(), y.fetch())
+# Print R object
+R.print(y_r)
 
-# Bring a dataframe from R to Python (different backends supported)
-iris_df = R.eval("iris").fetch('polars')
-print(iris_df.head())
+# Bring the result back to python
+y = y_r.to_scalar()
+print(y)
 
-# Print head without first fetching to python
-R.print(R.eval("head(iris)"))
+# Bring a dataframe from R to Python. Different backends (to_pandas, to_polars) are supported.
+iris_df = R.eval("iris").to_pandas()
+print(iris_df)
 ```
 
 ---
@@ -84,11 +85,14 @@ result = R.env.x.fetch()   # 10
 
 The following methods can be used on both `RemoteName` and `RemoteObject`:
 
-| Method      | Parameters           | Returns            | Description            |
-|-------------|----------------------|--------------------|------------------------|
-| `obj.fetch` | –                    | `simple/dataframe` | Same as `R.get(self)`  |
-| `obj.call`  | `*args, **kwargs`    | `RemoteObject`     | Call a remote function |
-| `obj.pipe`  | `f, *args, **kwargs` | `RemoteObject`     | Pipe object through f  |
+| Method          | Parameters           | Returns            | Description            |
+|-----------------|----------------------|--------------------|------------------------|
+| `obj.fetch`     | –                    | `simple/dataframe` | Same as `R.get(self)`  |
+| `obj.call`      | `*args, **kwargs`    | `RemoteObject`     | Call a remote function |
+| `obj.pipe`      | `f, *args, **kwargs` | `RemoteObject`     | Pipe object through f  |
+| `obj.to_scalar` | –                    | `simple`           | Always a scalar        |
+| `obj.to_polars` | –                    | `pl.DataFrame`     | Polars dataframe       |
+| `obj.to_pandas` | –                    | `pd.DataFrame`     | Pandas dataframe       |
 
 * **RemoteModule** A remote namespace to help construct `RemoteName`s.
 
@@ -110,6 +114,7 @@ df = R.env.data__frame(...)
 Can be used to construct datatypes like formulae
 or function parameters that use Non Standard Evaluation.
 Objects can be interpolated if given a [t-string](https://docs.python.org/3/reference/lexical_analysis.html#t-strings).
+Various backports of tstrings (such as [https://github.com/mkzeender/future-tstrings](future-tstrings)) are also supported.
 
 Example:
 
@@ -127,10 +132,10 @@ DataFrames are transferred using Apache Arrow files for efficiency.
 You can request a specific backend when retrieving:
 
 ```python
-df = iris_rdf.fetch("pandas")
+df = iris_rdf.to_pandas()
+df = iris_rdf.to_polars()
+df = iris_rdf.fetch(df_backend="pyarrow")
 ```
-
-If no `df_backend` is provided, [polars](https://pola.rs/) will be used.
 
 ---
 

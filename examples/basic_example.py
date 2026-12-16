@@ -5,16 +5,19 @@ from pyr8 import RInterpreter
 R = RInterpreter()
 
 def main():
-    # Try some simple calculations
-    y1 = R.eval("sin(100)")
-    y2 = R.eval(t("cos({y1})"))
-    print(f"{y1.fetch(), y2.fetch()=}")
+    # Simple calculations in R (both return a RemoteObject)
+    x_r = R.eval("sin(100)")
+    y_r = R.env.cos(x_r)
 
-    # Remote objects can be printed without getting them first
-    R.print(y2)
+    # Print R object
+    R.print(y_r)
+
+    # Bring the result back to python
+    y = y_r.to_scalar()
+    print(y)
 
     # Bring a dataframe over from Rlang to python
-    df = R.eval("iris").fetch("pandas")
+    df = R.eval("iris").to_pandas()
     print(df)
 
 main()
