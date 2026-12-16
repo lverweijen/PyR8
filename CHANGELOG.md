@@ -1,6 +1,7 @@
 # v0.3.1
 
 - Add methods `to_scalar`, `to_pandas`, `to_polars`
+- Remove `R.objects`. Use `R.env` instead.
 
 # v0.3.0
 

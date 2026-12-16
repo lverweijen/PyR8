@@ -60,12 +60,6 @@ class Interpreter(metaclass=abc.ABCMeta):
         """Offers read/write access to objects (available in exec/eval).."""
         return self.module(None)
 
-    # DEPRECATED
-    @property
-    def objects(self):
-        """Offers read/write access to objects (available in exec/eval).."""
-        return self.env
-
     def cmd(self, cmd: str, **kwargs) -> dict:
         """Send a low-level message to interpreter (for internal use)."""
         self._channel.write({"cmd": cmd, **kwargs})

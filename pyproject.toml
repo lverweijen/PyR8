@@ -1,6 +1,6 @@
 [project]
 name = "pyr8"
-version = "0.3.0"
+version = "0.3.1"
 description = "Run R interpreter from python"
 readme = "README.md"
 requires-python = ">=3.10"
