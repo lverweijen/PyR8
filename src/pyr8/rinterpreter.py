@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import io
+import os
 from pathlib import Path
 from typing import overload
 
@@ -104,23 +106,34 @@ class RInterpreter(Interpreter):
 
     worker_path = Path(__file__).parent / "workers/rworker.R"
 
-    def __init__(self, program_path=None):
+    def __init__(
+        self,
+        program_path: str | os.PathLike | None = None,
+        stdout: io.TextIOBase | None = None,
+        stderr: io.TextIOBase | None = None,
+    ):
         """
         Launch a remote R interpreter.
 
         :param program_path: Path to Rscript
+        :param stdout: Where to write stout. None means stdout of main process.
+        :param stderr: Where to write stderr. None means stderr of main process.
         """
         if program_path is None:
-            program_path = find_rscript()
+            if not (program_path := find_rscript()):
+                raise RuntimeError(
+                    "Could not find Rscript. "
+                    "Please install R or specify program_path explicitly."
+                )
 
-        if program_path is None:
-            raise RuntimeError(
-                "Could not find Rscript. "
-                "Please install R or specify program_path explicitly."
-            )
-
-        channel = JsonChannel([program_path, "--vanilla", self.worker_path])
+        self._program_path = Path(program_path)
+        channel = JsonChannel([program_path, "--vanilla", self.worker_path],
+                              stdout=stdout, stderr=stderr)
         super().__init__(channel)
+
+    @property
+    def program_path(self) -> Path:
+        return self._program_path
 
     def __getitem__(self, item):
         if "::" in item:

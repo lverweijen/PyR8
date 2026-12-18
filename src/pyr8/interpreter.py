@@ -3,6 +3,7 @@ from __future__ import annotations
 import abc
 import os
 import tempfile
+import threading
 from abc import ABCMeta
 from json import JSONDecodeError
 from typing import Type, Any
@@ -28,6 +29,7 @@ class Interpreter(metaclass=abc.ABCMeta):
     def __init__(self, channel, df_backend='polars'):
         self._channel = channel
         self.df_backend = df_backend
+        self._lock = threading.Lock()
 
     def __getitem__(self, item: str) -> "RemoteName":
         return self.remote_name(self, item)
@@ -62,8 +64,10 @@ class Interpreter(metaclass=abc.ABCMeta):
 
     def cmd(self, cmd: str, **kwargs) -> dict:
         """Send a low-level message to interpreter (for internal use)."""
-        self._channel.write({"cmd": cmd, **kwargs})
-        msg = self._channel.read()
+        with self._lock:
+            self._channel.write({"cmd": cmd, **kwargs})
+            msg = self._channel.read()
+
         status = msg["status"]
         if status == "ok":
             return msg

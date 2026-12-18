@@ -1,5 +1,3 @@
-from tstr import t
-
 from pyr8 import RInterpreter
 
 R = RInterpreter()
@@ -20,4 +18,5 @@ def main():
     df = R.eval("iris").to_pandas()
     print(df)
 
-main()
+if __name__ == "__main__":
+    main()

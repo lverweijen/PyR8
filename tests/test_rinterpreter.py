@@ -2,7 +2,6 @@ import pytest
 from tstr import t
 
 from pyr8 import RInterpreter
-from pyr8.channels import ChannelError
 from pyr8.interpreter import InterpreterError
 
 R = RInterpreter()
@@ -10,7 +9,7 @@ R = RInterpreter()
 
 def test_exec():
     R.exec("a <- c(1, 2, 3)")
-    a = R.get(R.objects.a)
+    a = R.get(R.env.a)
     assert a == [1, 2, 3]
 
 
@@ -26,13 +25,11 @@ def test_roundtrip():
 
 def test_clutter_recover():
     """What if we mess up terminal output?"""
-    with pytest.raises(ChannelError):
-        R.exec("""print("hello world")""")
+    R.exec("""print("hello world")""")
 
-    # Try a recovery
-    R._channel.recover()
+    # TODO test if writing to stdout worked
 
-    # Did we recover from printing?
+    # Is the output still correct?
     remote_y = R.eval("5 * 3")
     y = R.get(remote_y)
     assert y == 15

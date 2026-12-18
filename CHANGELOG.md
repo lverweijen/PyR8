@@ -1,3 +1,15 @@
+# v0.3.2
+
+- Printing from within R works now. Protocol messages are now prefixed using `<pyr8>`. Everything else will be printed to stdout.
+- `RInterpeter` has new options `stdout` and `stderr` to redirect output from R.
+  Use `io.TextIO` to capture output.
+- The R subprocess is now guarded by a lock, making it thread-safe.
+- Protocol messages can be logged by writing the following at the top:
+
+  ```python
+  logging.getLogger("pyr8").setLevel(logging.DEBUG)
+  ```
+
 # v0.3.1
 
 - Add methods `to_scalar`, `to_pandas`, `to_polars`

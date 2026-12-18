@@ -93,7 +93,9 @@ handle_exec <- function(msg) {
 
 # TODO By name
 handle_get <- function(msg) {
-  library(arrow)
+   suppressMessages({
+     library(arrow)
+   })
   value <- get_object(msg)
 
   if (is.data.frame(value)) {
@@ -178,6 +180,6 @@ while (TRUE) {
     list(status = "error", message = as.character(e$message))
   })
 
-  writeLines(toJSON(response, auto_unbox = TRUE), con_out)
+  writeLines(c("<pyr8>", toJSON(response, auto_unbox = TRUE), "\n"), sep="", con_out)
   flush(con_out)
 }

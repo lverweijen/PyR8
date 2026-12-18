@@ -9,10 +9,10 @@ The goal is simplicity and reliability — especially on Windows — while keepi
 ## Quick Example
 
 ```python
-from pyr8 import RInterpreter
+import pyr8
 
 # Start an R interpreter
-R = RInterpreter()
+R = pyr8.RInterpreter()
 
 # Simple calculations in R (both return a RemoteObject)
 x_r = R.eval("sin(100)")
@@ -141,20 +141,29 @@ df = iris_rdf.fetch(df_backend="pyarrow")
 
 ## Important Notes
 
-⚠ **Do not print to stdout from R.**
+⚠ **Avoid printing to stdout from R.**
 
-pyr8 uses `stdout` for protocol communication.
-Printing to `stdout()` inside R will corrupt the communication channel.
+pyr8 uses `stdout` for communication with the R subprocess. Protocol messages are prefixed with the magic string `<pyr8>` to distinguish them from regular R output.
 
-If you need logging inside R, use:
+You can still print to `stdout()` in R, provided that:
+- Each output line ends with a newline.
+- No output line starts with the prefix `<pyr8>`.
+
+Otherwise, pyr8 may mistake regular output for a protocol message or fail to parse a protocol response.
+
+For debugging and logging inside R, prefer:
 
 ```r
 message("debug info")
 ```
 
-or write to `stderr()`.
+or explicitly write to `stderr()`.
 
-In python, `R.print` can be used to print a remote object.
+To print a remote R object to Python's stdout, use:
+
+```python
+R.print(x)
+```
 
 ---
 
