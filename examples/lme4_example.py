@@ -1,8 +1,8 @@
 import pandas as pd
 
-from pyr8 import RInterpreter
+import pyr8
 
-R = RInterpreter()
+R = pyr8.RInterpreter()
 
 def main():
     example1()

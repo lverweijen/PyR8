@@ -1,6 +1,11 @@
-from pyr8 import RInterpreter
+# Uncomment these lines to see all protocol communication
+# import logging
+# logging.basicConfig()
+# logging.getLogger("pyr8").setLevel(logging.DEBUG)
 
-R = RInterpreter()
+import pyr8
+
+R = pyr8.RInterpreter()
 
 def main():
     # Simple calculations in R (both return a RemoteObject)
