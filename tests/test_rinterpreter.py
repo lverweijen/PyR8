@@ -1,8 +1,7 @@
 import pytest
 from tstr import t
 
-from pyr8 import RInterpreter
-from pyr8.interpreter import InterpreterError
+from pyr8 import RInterpreter, InterpreterError
 
 R = RInterpreter()
 

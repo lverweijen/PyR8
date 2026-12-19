@@ -132,7 +132,9 @@ handle_insert <- function(msg) {
   #   stop("arrow package not installed")
   # }
 
-  library(arrow)
+  suppressMessages({
+    library(arrow)
+  })
 
   if (!is.null(msg$path)) {
     result <- read_ipc_stream(msg$path)

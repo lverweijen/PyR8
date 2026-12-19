@@ -1,9 +1,11 @@
-__all__ = [
-    "RInterpreter",
-    "RCode",
-    "InterpreterError",
-]
-
-from .convert_r import RCode
-from .interpreter import InterpreterError
 from .rinterpreter import RInterpreter
+from .convert_r import RCode
+
+from .exceptions import (
+    Pyr8Error,
+    ChannelError,
+    ChannelClosedError,
+    ChannelProtocolError,
+    InterpreterError,
+    InterpreterNotFoundError,
+)

@@ -12,6 +12,7 @@ import narwhals as nw
 import pyarrow.ipc as ipc
 
 from ._compat import TemplateLike, InterpolationLike
+from .exceptions import InterpreterError, ChannelClosedError
 
 ARROW_PROTOCOLS = [
     "__arrow_c_schema__",
@@ -30,6 +31,14 @@ class Interpreter(metaclass=abc.ABCMeta):
         self._channel = channel
         self.df_backend = df_backend
         self._lock = threading.Lock()
+
+    def __enter__(self):
+        """Returns self."""
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Closes the interpreter."""
+        self._channel.close()
 
     def __getitem__(self, item: str) -> "RemoteName":
         return self.remote_name(self, item)
@@ -166,6 +175,18 @@ class Interpreter(metaclass=abc.ABCMeta):
         """Alias for self.expr(code)."""
         return self.expr(code)
 
+    def close(self):
+        """Explicitly closes the interpreter."""
+        with self._lock:
+            return self._channel.close()
+
+    def __del__(self):
+        """This is a fallback. Please call close explicitly."""
+
+        # If the constructor failed, _channel doesn't exist
+        if hasattr(self, "_channel"):
+            self.close()
+
 
 class Remote(metaclass=abc.ABCMeta):
     """Representation of something remote to the interpreter."""
@@ -227,8 +248,22 @@ class RemoteObject(Remote, metaclass=ABCMeta):
     def to_dict(self):
         return {"id": self.id}
 
+    def delete(self):
+        """Delete the remote object.
+
+        Can be done automatically by interpreter.delete().
+        """
+        try:
+            self._interpreter.cmd("delete", id=self.id)
+        except ChannelClosedError:
+            pass
+
+        # Forget about the reference (could be recycled later)
+        self.id = None
+
     def __del__(self):
-        self._interpreter.cmd("delete", id=self.id)
+        """Delete the remote object if object is deleted."""
+        self.delete()
 
 
 class RemoteName(Remote, metaclass=ABCMeta):
@@ -265,5 +300,3 @@ class RemoteExpression:
         return self._code
 
 
-class InterpreterError(Exception):
-    pass

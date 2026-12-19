@@ -1,3 +1,12 @@
+# v0.3.3
+
+- Permit using operators like `base["+"]` as a function.
+- Allow passing a functon as string to `remote_object.pipe("fname")`.
+- Implement `Interpreter.close()`.
+- Make `RInterpreter` a context manager.
+- Prevent errors when `Interpreter` is deleted before `RemoteObject` is.
+- If an interpreter is not found, it will now throw an `InterpreterNotFound` exception.
+
 # v0.3.2
 
 - Printing from within R works now. Protocol messages are now prefixed using `<pyr8>`. Everything else will be printed to stdout.

@@ -45,3 +45,5 @@ def example2_sugar():
 
 if __name__ == '__main__':
     main()
+
+    R.close()

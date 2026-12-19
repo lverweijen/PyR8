@@ -28,6 +28,9 @@ print(y)
 # Bring a dataframe from R to Python. Different backends (to_pandas, to_polars) are supported.
 iris_df = R.eval("iris").to_pandas()
 print(iris_df)
+
+# Close interpreter (can also be used as context manager)
+R.close()
 ```
 
 ---
@@ -200,13 +203,18 @@ Performance is important, but clarity and robustness are higher priorities at th
 * DataFrames are exchanged via Apache Arrow files.
 * Remote objects are reference-tracked and cleaned up automatically.
 
----
+Add the following lines to the top of your file to directly inspect the communication between Python and R.
 
-## Status
+```python
+import logging
 
-### Completed
+logging.basicConfig()
+logging.getLogger("pyr8").setLevel(logging.DEBUG)
+```
 
-* [x] Start R subprocess in background
-* [x] JSON Lines protocol for communication
-* [x] DataFrame transfer using Apache Arrow
-* [x] Remote object lifecycle management
+This will make detailed messages appear in the log:
+
+```
+DEBUG:pyr8.channels:Writing: {'cmd': 'eval', 'code': 'sin(100)'}
+DEBUG:pyr8.channels:Read: <pyr8>{"status":"ok","id":".bc0a7f24-a64b-4e35-bf00-0b04c2a57b8d"}
+```

@@ -8,6 +8,7 @@ from typing import overload
 from .channels import JsonChannel
 from .convert_r import to_r, RCode, convert_r
 from ._rhelpers import find_rscript
+from .exceptions import InterpreterNotFoundError
 from .interpreter import RemoteObject, Interpreter, RemoteName, Remote
 
 
@@ -17,7 +18,7 @@ class RemoteR(Remote):
     def __call__(self, *args, **kwargs) -> RemoteRObject:
         return self._interpreter.dirtycall(self, *args, **kwargs)
 
-    def pipe(self, f: RemoteR | RCode, *args, **kwargs) -> RemoteRObject:
+    def pipe(self, f: str | RemoteR | RCode, *args, **kwargs) -> RemoteRObject:
         return self._interpreter.dirtycall(f, self, *args, **kwargs)
 
 
@@ -48,9 +49,9 @@ class RemoteRName(RemoteName, RemoteR):
 
     def to_code(self):
         if self.ns:
-            return f"{self.ns}::{self.name}"
+            return f"{self.ns}::`{self.name}`"
         else:
-            return self.name
+            return f"`{self.name}`"
 
 
 class RModule:
@@ -121,14 +122,18 @@ class RInterpreter(Interpreter):
         """
         if program_path is None:
             if not (program_path := find_rscript()):
-                raise RuntimeError(
+                raise InterpreterNotFoundError(
                     "Could not find Rscript. "
                     "Please install R or specify program_path explicitly."
                 )
 
         self._program_path = Path(program_path)
-        channel = JsonChannel([program_path, "--vanilla", self.worker_path],
-                              stdout=stdout, stderr=stderr)
+        try:
+            channel = JsonChannel([program_path, "--vanilla", self.worker_path],
+                                  stdout=stdout, stderr=stderr)
+        except FileNotFoundError as err:
+            raise InterpreterNotFoundError(
+                f"Unable to find Rscript at {program_path}.") from err
         super().__init__(channel)
 
     @property

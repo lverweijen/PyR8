@@ -16,3 +16,4 @@ def tidyr_example():
     R.print(longer_rdf2)
 
 tidyr_example()
+R.close()
